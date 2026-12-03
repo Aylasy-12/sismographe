@@ -1,0 +1,278 @@
+/* Styles propres à la documentation du sismographe. */
+
+/* Formules mises en valeur : <p class="formule">...</p> */
+.md-typeset .formule {
+  margin: 1.4em auto;
+  padding: 0.8em 1.2em;
+  max-width: 42rem;
+  text-align: center;
+  font-size: 1.05em;
+  font-weight: 600;
+  background: var(--md-code-bg-color);
+  border-left: 0.25rem solid var(--md-accent-fg-color);
+  border-radius: 0.2rem;
+}
+
+/* Figures : légère séparation du texte, jamais plus larges que la page */
+.md-typeset img[src*="/images/"] {
+  display: block;
+  margin: 1.2em auto;
+  max-width: 100%;
+  border-radius: 0.3rem;
+}
+
+/* La règle ci-dessus annulait le masquage du thème : on garde une seule figure,
+   la claire ou la sombre, selon le mode d'affichage. */
+[data-md-color-scheme="slate"] .md-typeset img[src$="#only-light"],
+[data-md-color-scheme="default"] .md-typeset img[src$="#only-dark"] {
+  display: none;
+}
+
+/* Abréviations : soulignement discret, la définition s'affiche au survol */
+.md-typeset abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+/* ---------------------------------------------------------------------------
+   Page « Présentation » : texte plus grand, lisible au vidéoprojecteur
+   --------------------------------------------------------------------------- */
+.md-typeset .pres {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.md-typeset .pres h1 {
+  font-size: 2.2em;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .pres h2 {
+  margin-top: 3em;
+  padding-top: 0.6em;
+  font-size: 1.6em;
+  font-weight: 700;
+  border-top: 2px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .pres .pres-question {
+  margin: 1.2em 0;
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.md-typeset .pres-etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1.2em 0;
+  text-align: center;
+}
+.md-typeset .pres-etapes > div {
+  padding: 1em;
+  border-radius: 0.5rem;
+  border-top: 0.3rem solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+}
+.md-typeset .pres-etapes strong {
+  font-size: 1.3em;
+}
+.md-typeset .pres-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1.2em 0 2em;
+  text-align: center;
+}
+.md-typeset .pres-chiffres > div {
+  padding: 1em;
+  border-radius: 0.5rem;
+  border: 2px solid var(--md-primary-fg-color);
+}
+.md-typeset .pres-chiffres strong {
+  display: inline-block;
+  margin-bottom: 0.2em;
+  font-size: 1.6em;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .pres table:not([class]) {
+  font-size: 0.85rem;
+}
+.md-typeset .pres .admonition {
+  font-size: 0.9rem;
+}
+.md-typeset .pres details {
+  font-size: 0.8rem;  /* notes pour moi : lisibles une fois ouvertes */
+}
+.md-typeset .pres-photo {
+  max-height: 60vh;
+}
+
+/* Schéma capteur → passerelle → détecteur → verdict (SVG, sans Internet) */
+.md-typeset .chaine {
+  width: 100%;  /* le thème réduit les figures à leur contenu */
+  margin: 1.5em auto;
+  align-items: center;
+}
+.md-typeset .chaine svg {
+  width: 100%;
+  height: auto;
+  max-width: 52rem;
+}
+.chaine-boite rect {
+  fill: var(--md-code-bg-color);
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 2;
+}
+.chaine-fin rect {
+  stroke: var(--md-accent-fg-color);
+  stroke-width: 3;
+}
+.chaine svg text {
+  fill: var(--md-default-fg-color);
+  font-size: 14px;
+  text-anchor: middle;
+}
+.chaine svg .chaine-titre {
+  font-size: 18px;
+  font-weight: 700;
+}
+.chaine-lien line {
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 2;
+}
+.chaine svg .chaine-lien text {
+  fill: var(--md-default-fg-color--light);
+  font-size: 12px;
+}
+.chaine-pointe {
+  fill: var(--md-default-fg-color--light);
+}
+
+/* Mode diaporama (docs/javascripts/presentation.js) : une partie par écran */
+.md-typeset .pres-partie {
+  min-height: calc(100vh - 3rem);
+  scroll-margin-top: 3rem;  /* place sous l'en-tête du site */
+}
+.md-typeset .pres-partie > h2:first-child {
+  margin-top: 0;
+}
+#pres-badge {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  min-width: 4.5rem;
+  padding: 0.35rem 0.7rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+  box-shadow: var(--md-shadow-z1);
+  color: var(--md-default-fg-color--light);
+  font: 600 0.75rem/1.4 var(--md-text-font-family, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+#pres-badge[hidden] {
+  display: none;
+}
+#pres-badge .pres-badge-chrono {
+  display: block;
+}
+#pres-badge .pres-badge-chrono[hidden] {
+  display: none;
+}
+#pres-badge .pres-retard {
+  color: var(--md-accent-fg-color);
+}
+#pres-badge .pres-barre {
+  height: 3px;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+  background: var(--md-default-fg-color--lightest);
+}
+#pres-badge .pres-barre div {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--md-accent-fg-color);
+  transition: width 0.3s;
+}
+@media print {
+  #pres-badge {
+    display: none;
+  }
+}
+
+/* Page de titre */
+.md-typeset .pres-couverture {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.md-typeset .pres-couverture h1 {
+  margin: 0.2em 0;
+  font-size: 2.8em;
+  line-height: 1.15;
+}
+.md-typeset .pres .pres-surtitre {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 1em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.md-typeset .pres .pres-sous-titre {
+  margin: 0.3em 0 1em;
+  color: var(--md-accent-fg-color);
+  font-size: 1.6em;
+  font-weight: 600;
+}
+.md-typeset .pres-sismogramme {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  margin: 0.5em 0 0.2em;
+}
+.pres-sismogramme polyline {
+  fill: none;
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.md-typeset .pres .pres-legende {
+  margin: 0 0 2em;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8em;
+}
+.md-typeset .pres-couverture details {
+  text-align: left;
+}
+
+/* Quatre cases sur une ligne (partie 7) */
+.md-typeset .pres-etapes-4 {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+/* Vue présentateur ouverte : la page projetée ne montre plus les notes */
+.pres-projection .md-typeset .pres details {
+  display: none;
+}
+
+/* Une figure doit tenir dans l'écran avec son titre de partie */
+.md-typeset .pres img[src*="/images/"] {
+  width: auto;
+  max-height: 50vh;
+}
+/* Cases plus compactes pour laisser la place aux figures */
+.md-typeset .pres .pres-etapes > div,
+.md-typeset .pres .pres-chiffres > div {
+  padding: 0.55em 1em;
+}
+.md-typeset .pres .pres-etapes,
+.md-typeset .pres .pres-chiffres {
+  margin: 0.8em 0;
+}
+.md-typeset .pres .formule {
+  margin: 0.8em auto;
+}

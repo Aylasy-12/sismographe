@@ -1,0 +1,7 @@
+{
+  "broker_url": "wss.webprofs.fr",
+  "broker_port": 443,
+  "broker_protocol_mqtt_mqtts_ws_wss": "wss",
+  "salle": "FABLAB_21_22",
+  "KEY": "irem/sismo"
+}

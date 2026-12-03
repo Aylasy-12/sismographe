@@ -1,0 +1,19 @@
+# Site généré par « zensical build » (se reconstruit à partir de docs/)
+site/
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Configuration locale de py_mqtt_usb.py (le modèle .example, lui, est versionné)
+arduino_mqtt_data.json
+
+# Résultat de l'étalonnage, propre à chaque capteur
+etalonnage.json
+
+# Éditeurs et système
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini

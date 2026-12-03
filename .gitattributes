@@ -1,0 +1,8 @@
+# Fins de ligne normalisées dans le dépôt
+* text=auto
+
+# Les fichiers .bat doivent garder des fins de ligne Windows pour s'exécuter correctement
+*.bat text eol=crlf
+
+# Images
+*.png binary

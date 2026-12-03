@@ -1,0 +1,193 @@
+# Documentation du sismographe, construite avec Zensical.
+#   zensical serve   -> aperçu sur http://localhost:8000, mis à jour à chaque modification
+#   zensical build   -> site complet dans le dossier site/
+
+# =============================================================================
+# Projet
+# =============================================================================
+[project]
+site_name = "Sismographe"
+site_description = "Détecteur de séismes pour un sismographe pédagogique : détection STA/LTA, identification dans les catalogues EMSC/USGS, magnitude"
+site_author = "FabLab / IREM"
+copyright = "© 2026 Sismographe pédagogique – FabLab / IREM"
+
+# Fichiers surveillés par « zensical serve » en plus du dossier docs/ : modifier
+# une docstring met aussitôt à jour la référence du code.
+watch = [
+  "sismo_detecteur.py",
+  "sismo_alerte_graphique.py",
+  "sismo_etalonnage.py",
+  "sismo_correlation.py",
+  "sismo_serial_mqtt_19_11_26.py",
+  "sismo_serial_mqtt_plot_csv_19_11_26.py",
+  "py_mqtt_usb.py",
+  "includes",
+]
+
+# Styles propres au projet (formules encadrées, figures, abréviations).
+extra_css = ["stylesheets/extra.css"]
+
+# Mode diaporama de la page « Présentation » (flèches, compteur, chronomètre).
+extra_javascript = ["javascripts/presentation.js"]
+
+# Menu : l'ordre des pages du détecteur suit celui de la présentation.
+nav = [
+  { "Accueil" = "index.md" },
+  { "Présentation" = "presentation.md" },
+  { "Détecteur de séismes" = [
+    { "Mise en route" = "detecteur/demarrage.md" },
+    { "Graphique d'alerte" = "detecteur/graphique.md" },
+    { "Détecter une secousse" = "detecteur/sta-lta.md" },
+    { "Identifier le séisme" = "detecteur/identification.md" },
+    { "Magnitude" = "detecteur/magnitude.md" },
+    { "Étalonnage" = "detecteur/etalonnage.md" },
+    { "Alertes et journal" = "detecteur/sorties.md" },
+    { "Options" = "detecteur/options.md" },
+    { "Dépannage" = "detecteur/depannage.md" },
+  ] },
+  { "Passerelles" = "passerelles.md" },
+  { "Référence du code" = [
+    "reference/index.md",
+    { "Détecteur de séismes" = "reference/detecteur.md" },
+    { "Graphique d'alerte" = "reference/alerte_graphique.md" },
+    { "Étalonnage" = "reference/etalonnage.md" },
+    { "Corrélation avec les catalogues" = "reference/correlation.md" },
+    { "Passerelle avec courbe et CSV" = "reference/passerelle_courbe_csv.md" },
+    { "Passerelle légère" = "reference/passerelle.md" },
+    { "Passerelle configurée par JSON" = "reference/py_mqtt_usb.md" },
+  ] },
+]
+
+[project.extra]
+generator = false  # retire la mention « Made with Zensical » du pied de page
+
+# =============================================================================
+# Apparence
+# =============================================================================
+[project.theme]
+language = "fr"
+favicon = "assets/favicon.svg"  # petit sismogramme dans l'onglet du navigateur
+font = false                    # polices du système : rien à télécharger, fonctionne sans Internet
+features = [
+  "content.code.annotate",        # annotations numérotées dans les blocs de code
+  "content.code.copy",            # bouton « copier » sur les commandes
+  "content.code.select",
+  "content.tabs.link",            # choisir « Windows » une fois le sélectionne partout
+  "content.tooltips",             # définitions des abréviations au survol
+  "navigation.footer",            # liens « précédent / suivant » en bas de page
+  "navigation.indexes",
+  "navigation.instant",           # changement de page sans rechargement
+  "navigation.instant.prefetch",  # pages préchargées au survol des liens
+  "navigation.instant.progress",  # barre de progression pendant le chargement
+  "navigation.path",              # fil d'Ariane au-dessus du titre
+  "navigation.sections",
+  "navigation.tabs",              # onglets en haut : Accueil, Détecteur, Passerelles, Référence
+  "navigation.top",               # bouton « retour en haut »
+  "navigation.tracking",
+  "search.highlight",             # mots recherchés surlignés dans la page
+  "toc.follow",                   # la table des matières suit la lecture
+]
+
+[project.theme.icon]
+logo = "lucide/activity"  # icône en forme de sismogramme
+
+# Thème clair / sombre : suit le réglage du système, modifiable avec le bouton.
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "indigo"
+accent = "deep-orange"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Passer en mode clair"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "deep-orange"
+toggle.icon = "lucide/sun"
+toggle.name = "Passer en mode sombre"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "deep-orange"
+toggle.icon = "lucide/moon"
+toggle.name = "Suivre le réglage du système"
+
+# =============================================================================
+# Markdown
+# Définir cette liste remplace celle de Zensical : on reprend ses extensions par
+# défaut (sauf les émojis et les formules LaTeX, inutilisés) et on ajoute les
+# abréviations communes à toutes les pages.
+# =============================================================================
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+
+[project.markdown_extensions.toc]
+permalink = true
+permalink_title = "Lien vers cette section"
+
+[project.markdown_extensions.pymdownx.betterem]
+[project.markdown_extensions.pymdownx.caret]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.magiclink]
+[project.markdown_extensions.pymdownx.mark]
+[project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.tilde]
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [{ name = "mermaid", class = "mermaid" }]  # schémas ```mermaid
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+combine_header_slug = true
+
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+
+# Définitions de STA, LTA, EMSC, USGS, MQTT... ajoutées à chaque page : elles
+# s'affichent au survol du sigle.
+[project.markdown_extensions.pymdownx.snippets]
+auto_append = ["includes/abreviations.md"]
+check_paths = true
+
+# =============================================================================
+# Référence du code, générée à partir des docstrings (style Google) des scripts
+# =============================================================================
+[project.plugins.mkdocstrings]
+locale = "fr"                        # titres « Paramètres », « Renvoie »... en français
+custom_templates = "docs_templates"  # contient la traduction française (absente de mkdocstrings)
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]  # les scripts sont à la racine du projet
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+docstring_options = { returns_named_value = false }  # « bool: ... » = type, pas un nom
+docstring_section_style = "table"
+filters = []                  # autorise les méthodes internes choisies dans les pages (_serial_loop...)
+show_if_no_docstring = false  # masque constantes et attributs sans docstring
+members_order = "source"
+merge_init_into_class = true  # les paramètres du constructeur sont présentés avec la classe
+heading_level = 2
+show_root_heading = true      # chaque page liste elle-même les fonctions importantes à présenter
+show_root_full_path = false
+show_source = true            # bouton « Code source » sous chaque fonction
+show_bases = false            # pas de « Bases: object » inutile
+show_signature_annotations = true
+separate_signature = true
+signature_crossrefs = true    # les types de la signature renvoient vers leur définition
+show_symbol_type_heading = true
+show_symbol_type_toc = true

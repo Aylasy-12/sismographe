@@ -1,0 +1,33 @@
+<figure class="chaine">
+<svg viewBox="0 0 840 130" role="img" aria-label="Capteur, puis passerelle, puis détecteur, puis verdict">
+  <defs>
+    <marker id="chaine-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="chaine-pointe"/>
+    </marker>
+  </defs>
+  <g class="chaine-boite"><rect x="5" y="15" width="170" height="100" rx="10"/>
+    <text x="90" y="50" class="chaine-titre">Capteur</text>
+    <text x="90" y="75">carte Arduino</text>
+    <text x="90" y="97">19 mesures / s</text></g>
+  <g class="chaine-boite"><rect x="225" y="15" width="170" height="100" rx="10"/>
+    <text x="310" y="50" class="chaine-titre">Passerelle</text>
+    <text x="310" y="75">courbe + CSV</text>
+    <text x="310" y="97">publie les mesures</text></g>
+  <g class="chaine-boite"><rect x="445" y="15" width="170" height="100" rx="10"/>
+    <text x="530" y="50" class="chaine-titre">Détecteur</text>
+    <text x="530" y="75">méthode STA/LTA</text>
+    <text x="530" y="97">magnitude relative</text></g>
+  <g class="chaine-boite chaine-fin"><rect x="665" y="15" width="170" height="100" rx="10"/>
+    <text x="750" y="50" class="chaine-titre">Verdict</text>
+    <text x="750" y="75">catalogues EMSC/USGS</text>
+    <text x="750" y="97">séisme ou vibration ?</text></g>
+  <g class="chaine-lien">
+    <line x1="177" y1="65" x2="222" y2="65" marker-end="url(#chaine-fleche)"/>
+    <line x1="397" y1="65" x2="442" y2="65" marker-end="url(#chaine-fleche)"/>
+    <line x1="617" y1="65" x2="662" y2="65" marker-end="url(#chaine-fleche)"/>
+    <text x="200" y="56">USB</text>
+    <text x="420" y="56">MQTT</text>
+    <text x="640" y="56">alerte</text>
+  </g>
+</svg>
+</figure>
